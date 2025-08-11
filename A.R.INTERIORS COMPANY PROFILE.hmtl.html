@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A.R Interiors - Premium Interior Design Solutions</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fff;
+        }
+        
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            padding: 20mm;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            page-break-after: always;
+            position: relative;
+        }
+        
+        .page:last-child {
+            page-break-after: avoid;
+        }
+        
+        .page-number {
+            position: absolute;
+            bottom: 15mm;
+            right: 20mm;
+            font-size: 12px;
+            color: #666;
+            background: #f8f9ff;
+            padding: 5px 10px;
+            border-radius: 20px;
+        }
+        
+        /* Enhanced Cover Page */
+        .cover-page {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 50%, #9b59b6 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cover-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(255,255,255,0.1) 2px, transparent 2px),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.1) 2px, transparent 2px),
+                radial-gradient(circle at 40% 60%, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 60px 60px, 40px 40px, 80px 80px;
+            opacity: 0.6;
+        }
+        
+        .logo-placeholder {
+            width: 140px;
+            height: 140px;
+            background: rgba(255,255,255,0.15);
+            border: 4px solid rgba(255,255,255,0.3);
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 40px;
+            backdrop-filter: blur(15px);
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        }
+        
+        .logo-text {
+            font-size: 32px;
+            font-weight: 700;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .company-name {
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 2;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+        }
+        
+        .tagline {
+            font-size: 20px;
+            font-weight: 300;
+            margin-bottom: 50px;
+            opacity: 0.95;
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+            line-height: 1.5;
+        }
+        
+        .cover-contact {
+            position: absolute;
+            bottom: 40mm;
+            left: 20mm;
+            right: 20mm;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 2;
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 16px;
+            font-weight: 500;
+        }
+        
+        .contact-icon {
+            width: 24px;
+            height: 24px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+        
+        /* Enhanced Section Headers */
+        .section-header {
+            font-size: 36px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 35px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+        
+        .section-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(45deg, #3498db, #9b59b6);
+            border-radius: 2px;
+        }
+        
+        /* Project Image Showcase */
+        .project-showcase {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #f8f9ff, #ffffff);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .single-image-showcase {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #f8f9ff, #ffffff);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .project-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .single-project-image {
+            width: 60%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .project-image:hover,
+        .single-project-image:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        
+        .image-caption {
+            text-align: center;
+            margin-top: 15px;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 16px;
+        }
+        
+        /* Enhanced Service Cards */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .service-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 1px solid #f0f4f8;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(45deg, #3498db, #9b59b6);
+            transition: left 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+        
+        .service-card:hover::before {
+            left: 0;
+        }
+        
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #3498db, #9b59b6);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: white;
+            font-size: 28px;
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.3);
+        }
+        
+        .service-card h4 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 12px;
+        }
+        
+        .service-card p {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.7;
+        }
+        
+        /* Enhanced Overview Cards */
+        .overview-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .overview-card {
+            background: linear-gradient(135deg, #f8f9ff, #ffffff);
+            padding: 35px;
+            border-radius: 20px;
+            border-left: 6px solid #3498db;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .overview-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+        
+        .overview-card h3 {
+            font-size: 22px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 18px;
+        }
+        
+        .overview-card p {
+            color: #555;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+        
+        /* Enhanced Benefits Section */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+            margin-bottom: 50px;
+        }
+        
+        .benefit-item {
+            text-align: center;
+            padding: 35px 25px;
+            background: linear-gradient(135deg, #ffffff, #f8f9ff);
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .benefit-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .benefit-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(45deg, #3498db, #9b59b6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 32px;
+            box-shadow: 0 10px 25px rgba(52, 152, 219, 0.3);
+        }
+        
+        .benefit-item h4 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .benefit-item p {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.7;
+        }
+        
+        /* Enhanced Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .testimonial {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-left: 6px solid #3498db;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+        
+        .testimonial:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .testimonial::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 25px;
+            font-size: 70px;
+            color: #3498db;
+            opacity: 0.3;
+            font-family: serif;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            color: #555;
+            margin-bottom: 25px;
+            padding-left: 40px;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            color: #2c3e50;
+            padding-left: 40px;
+            font-size: 16px;
+        }
+        
+        /* Enhanced Contact Cards */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .contact-card {
+            background: linear-gradient(135deg, #f8f9ff, #ffffff);
+            padding: 45px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .contact-card h3 {
+            font-size: 26px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 35px;
+        }
+        
+        /* Call-to-Action Enhancements */
+        .cta-section {
+            background: linear-gradient(135deg, #3498db 0%, #2c3e50 50%, #9b59b6 100%);
+            color: white;
+            padding: 50px;
+            border-radius: 25px;
+            text-align: center;
+            margin: 40px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255,255,255,0.1);
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(255,255,255,0.1) 2px, transparent 2px);
+            background-size: 50px 50px;
+        }
+        
+        .cta-section h3 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .cta-section p {
+            font-size: 18px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .page {
+                width: 100%;
+                min-height: auto;
+                padding: 15px;
+                margin: 0;
+                box-shadow: none;
+            }
+            
+            .company-name {
+                font-size: 36px;
+            }
+            
+            .tagline {
+                font-size: 18px;
+            }
+            
+            .section-header {
+                font-size: 28px;
+            }
+            
+            .project-showcase,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .benefits-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            
+            .cover-contact {
+                position: static;
+                margin-top: 40px;
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .project-image {
+                height: 200px;
+            }
+
+            .single-project-image {
+                width: 100%;
+                height: 250px;
+            }
+        }
+        
+        @media print {
+            body { margin: 0; }
+            .page { box-shadow: none; margin: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Enhanced Cover Page -->
+    <div class="page cover-page">
+        <div class="logo-placeholder">
+            <div class="logo-text">A.R</div>
+        </div>
+        <h1 class="company-name">A.R INTERIORS</h1>
+        <p class="tagline">Transforming Spaces into Dream Homes with Premium Interior Design Solutions & Custom Furniture</p>
+        
+        <div class="cover-contact">
+            <div class="contact-item">
+                <div class="contact-icon">📍</div>
+                <span>Gali No. 11C, Nasirpur</span>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">📞</div>
+                <span>9871653197 | 9818647478</span>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">✨</div>
+                <span>Premium Quality & Timely Delivery</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Company Overview -->
+    <div class="page">
+        <h2 class="section-header">Our Vision & Expertise</h2>
+        
+        <div class="project-showcase">
+            <div>
+                <img src="IMG-20250811-WA0034.jpg" alt="Modern Modular Kitchen Design" class="project-image">
+                <div class="image-caption">Premium Modular Kitchen with Contemporary Design</div>
+            </div>
+            <div>
+                <img src="IMG-20250811-WA0038.jpg" alt="Elegant Living Room Interior" class="project-image">
+                <div class="image-caption">Sophisticated Living Room with Premium Finishes</div>
+            </div>
+        </div>
+        
+        <div class="overview-grid">
+            <div class="overview-card">
+                <h3>Our Vision</h3>
+                <p>To be the leading interior design company that transforms ordinary spaces into extraordinary experiences, combining innovation, functionality, and aesthetic excellence to enhance our clients' quality of life. We envision creating timeless designs that reflect individual personalities while maintaining the highest standards of craftsmanship and sustainability.</p>
+            </div>
+        </div>
+        
+        <div class="benefits-grid">
+            <div class="benefit-item">
+                <div class="benefit-icon">🎨</div>
+                <h4>Custom Design</h4>
+                <p>Personalized solutions tailored to your unique style and space requirements</p>
+            </div>
+            
+            <div class="benefit-item">
+                <div class="benefit-icon">⚡</div>
+                <h4>Premium Materials</h4>
+                <p>Only the finest quality materials ensuring lasting beauty and durability</p>
+            </div>
+            
+            <div class="benefit-item">
+                <div class="benefit-icon">🏆</div>
+                <h4>Expert Craftsmanship</h4>
+                <p>Skilled artisans delivering precision and excellence in every detail</p>
+            </div>
+        </div>
+        
+        <div class="page-number">2</div>
+    </div>
+
+    <!-- About Us -->
+    <div class="page">
+        <h2 class="section-header">About A.R Interiors</h2>
+        
+        <div class="project-showcase">
+            <div>
+                <img src="IMG-20250811-WA0044.jpg" alt="Premium Main Door Design" class="project-image">
+                <div class="image-caption">Premium Main Door with Top-Notch Finish & Hardware</div>
+            </div>
+            <div>
+                <img src=" IMG-20250811-WA0045.jpg" alt="Complete Interior Solution" class="project-image">
+                <div class="image-caption">Complete Home Interior with Custom Storage Solutions</div>
+            </div>
+        </div>
+        
+        <div style="background: linear-gradient(135deg, #f8f9ff, #ffffff); padding: 45px; border-radius: 25px; margin-bottom: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.08);">
+            <p style="font-size: 20px; line-height: 1.8; color: #2c3e50; margin-bottom: 30px; font-weight: 500;">
+                A.R Interiors stands as a premier destination for comprehensive interior design and custom furniture solutions. We specialize in creating bespoke living environments that seamlessly blend comfort, style, and functionality.
+            </p>
+            
+            <p style="font-size: 17px; line-height: 1.8; color: #555; margin-bottom: 25px;">
+                Our expertise encompasses modular kitchens, living room designs, premium main doors, custom wardrobes, and complete home renovations. Every project reflects our commitment to using premium materials, innovative design techniques, and expert craftsmanship.
+            </p>
+            
+            <p style="font-size: 17px; line-height: 1.8; color: #555;">
+                We believe that exceptional interiors should enhance how people live and work. Our collaborative approach ensures that each client's vision is not just realized, but elevated beyond their expectations through thoughtful design and meticulous execution.
+            </p>
+        </div>
+        
+        <div class="page-number">3</div>
+    </div>
+
+    <!-- Enhanced Services -->
+    <div class="page">
+        <h2 class="section-header">Our Premium Services</h2>
+        
+        <div class="project-showcase">
+            <div>
+                <img src="IMG-20250811-WA0035.jpg" alt="Modern Kitchen Design" class="project-image">
+                <div class="image-caption">Modern Kitchen with Smart Storage Solutions</div>
+            </div>
+            <div>
+                <img src="IMG-20250811-WA0039.jpg" alt="Contemporary Bedroom Design" class="project-image">
+                <div class="image-caption">Contemporary Bedroom with Custom Wardrobe</div>
+            </div>
+        </div>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🍽️</div>
+                <h4>Modular Kitchens</h4>
+                <p>Contemporary kitchen designs with smart storage solutions, premium hardware, and elegant finishes that combine functionality with style.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">🚪</div>
+                <h4>Premium Main Doors</h4>
+                <p>Top-notch main door designs with superior finishes, premium hardware, and robust security features for your home's grand entrance.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">🛋️</div>
+                <h4>Living Room Designs</h4>
+                <p>Complete living space transformations with custom furniture, lighting solutions, and decor that create warm, inviting environments.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">💡</div>
+                <h4>False Ceilings & Lighting</h4>
+                <p>Sophisticated ceiling designs with integrated LED lighting systems for perfect ambiance and architectural appeal.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">🛏️</div>
+                <h4>Custom Sofas & Beds</h4>
+                <p>Handcrafted furniture designed to your exact specifications, combining comfort with aesthetic excellence and durability.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">👔</div>
+                <h4>Wardrobes & Storage</h4>
+                <p>Spacious wardrobes and intelligent storage solutions designed for maximum organization and seamless integration.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">📺</div>
+                <h4>TV Units & Wall Panels</h4>
+                <p>Modern entertainment centers and decorative wall panels that serve as functional art pieces in your home.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">🔄</div>
+                <h4>Complete Renovations</h4>
+                <p>End-to-end renovation services that transform your existing space into a modern, functional, and beautiful environment.</p>
+            </div>
+        </div>
+        
+        <div class="page-number">4</div>
+    </div>
+
+    <!-- Why Choose Us -->
+    <div class="page">
+        <h2 class="section-header">Why Choose A.R Interiors</h2>
+        
+        <div class="single-image-showcase">
+            <div>
+                <img src=" IMG-20250811-WA0040.jpg" alt="Premium Interior Craftsmanship" class="single-project-image">
+                <div class="image-caption">Premium Interior Craftsmanship with Attention to Detail</div>
+            </div>
+        </div>
+        
+        <div class="benefits-grid">
+            <div class="benefit-item">
+                <div class="benefit-icon">⏰</div>
+                <h4>Guaranteed Timely Delivery</h4>
+                <p>We respect your time and ensure all projects are completed within agreed timelines without compromising on quality standards.</p>
+            </div>
+            
+            <div class="benefit-item">
+                <div class="benefit-icon">⭐</div>
+                <h4>Premium Material Selection</h4>
+                <p>We source only the finest materials and components from trusted suppliers to ensure longevity and aesthetic appeal.</p>
+            </div>
+            
+            <div class="benefit-item">
+                <div class="benefit-icon">🎨</div>
+                <h4>100% Custom Designs</h4>
+                <p>Every project is uniquely tailored to your specific requirements, preferences, and lifestyle needs - no template solutions.</p>
+            </div>
+            
+            <div class="benefit-item">
+                <div class="benefit-icon">🛠️</div>
+                <h4>Master Craftsmanship</h4>
+                <p>Our skilled artisans bring years of experience and meticulous attention to detail to every aspect of your project.</p>
+            </div>
+            
+            <div class="benefit-item">
+                <div class="benefit-icon">💰</div>
+                <h4>Transparent Pricing</h4>
+                <p>Competitive, fair pricing with no hidden costs. Quality interiors that offer exceptional value for your investment.</p>
+            </div>
+            
+            <div class="benefit-item">
+                <div class="benefit-icon">🤝</div>
+                <h4>Customer-Centric Approach</h4>
+                <p>Your satisfaction is our priority. We maintain close collaboration throughout the project to exceed expectations.</p>
+            </div>
+        </div>
+        
+        <div class="cta-section">
+            <h3>Ready to Transform Your Space?</h3>
+            <p>Experience the A.R Interiors difference with our comprehensive design solutions and exceptional craftsmanship. Let's create something extraordinary together.</p>
+        </div>
+        
+        <div class="page-number">5</div>
+    </div>
+
+    <!-- Enhanced Client Testimonials -->
+    <div class="page">
+        <h2 class="section-header">Client Success Stories</h2>
+        
+        <div class="single-image-showcase">
+            <div>
+                <img src="IMG-20250811-WA0046.jpg " alt="Premium Interior Finishes" class="single-project-image">
+                <div class="image-caption">Premium Interior Finishes with Superior Quality Materials</div>
+            </div>
+        </div>
+        
+        <div class="testimonials-grid">
+            <div class="testimonial">
+                <p class="testimonial-text">
+                    "A.R Interiors delivered exceptional results for our complete home renovation. Their attention to detail, professional approach, and quality of workmanship exceeded our expectations. The modular kitchen and custom furniture perfectly match our lifestyle requirements. Highly recommended for their commitment to excellence and timely project completion."
+                </p>
+                <p class="testimonial-author">- Dr. SS Baijal, Satisfied Homeowner</p>
+            </div>
+            
+            <div class="testimonial">
+                <p class="testimonial-text">
+                    "Outstanding work by A.R Interiors! They transformed our living room beyond our imagination. The custom sofa and entertainment unit they designed perfectly complement our space. The quality of materials and craftsmanship is truly exceptional. Professional team with great attention to detail."
+                </p>
+                <p class="testimonial-author">- Mrs. Priya Gupta, New Delhi</p>
+            </div>
+            
+            <div class="testimonial">
+                <p class="testimonial-text">
+                    "We entrusted A.R Interiors with our entire home renovation project. From the stunning modular kitchen to the spacious wardrobes, everything was delivered on time and exactly as promised. Their design expertise and execution quality are impressive. Highly recommended for quality and reliability."
+                </p>
+                <p class="testimonial-author">- Mr. Amit Verma, Gurgaon</p>
+            </div>
+            
+            <div class="testimonial">  
+                <p class="testimonial-text">
+                    "The team at A.R Interiors is incredibly professional, creative, and responsive. They understood our requirements perfectly and delivered a beautiful dining area that has become our family's favorite space. Excellent value for money and outstanding customer service throughout the project."
+                </p>
+                <p class="testimonial-author">- Dr. Sneha Sharma, Noida</p>
+            </div>
+        </div>
+        
+        <div style="background: linear-gradient(135deg, #f8f9ff, #ffffff); padding: 40px; border-radius: 20px; text-align: center; margin-top: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+            <h3 style="font-size: 24px; font-weight: 600; color: #2c3e50; margin-bottom: 20px;">Join Our Growing Family of Satisfied Clients</h3>
+            <p style="color: #555; font-size: 18px; line-height: 1.6;">Experience the A.R Interiors difference and let us create the space of your dreams with our premium design solutions.</p>
+        </div>
+        
+        <div class="page-number">6</div>
+    </div>
+
+    <!-- Enhanced Contact Information -->
+    <div class="page">
+        <h2 class="section-header">Connect with A.R Interiors</h2>
+        
+        <div class="contact-grid">
+            <div class="contact-card">
+                <h3>Get Your Free Consultation</h3>
+                <div class="contact-info">
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">👥</div>
+                        <div class="contact-detail-text">
+                            <h5>Founding Partners</h5>
+                            <p><strong>Pramod Kumar Sharma</strong><br><strong>Rajesh Sharma</strong></p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">📞</div>
+                        <div class="contact-detail-text">
+                            <h5>Direct Contact Numbers</h5>
+                            <p><strong>9871653197</strong><br><strong>9818647478</strong></p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">📍</div>
+                        <div class="contact-detail-text">
+                            <h5>Visit Our Location</h5>
+                            <p>Gali No. 11C, Nasirpur<br>Near Kuldeep Solanki House</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">🕒</div>
+                        <div class="contact-detail-text">
+                            <h5>Business Hours</h5>
+                            <p>Open 7 Days a Week<br>Flexible Scheduling Available</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-card">
+                <h3>Ready to Start Your Project?</h3>
+                <div style="background: white; padding: 35px; border-radius: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.1); margin-bottom: 30px;">
+                    <h4 style="color: #2c3e50; font-size: 20px; font-weight: 600; margin-bottom: 20px;">🎯 What We Offer:</h4>
+                    <ul style="text-align: left; color: #555; font-size: 16px; line-height: 1.8; list-style: none; padding: 0;">
+                        <li style="margin-bottom: 10px;">✅ Detailed Cost Estimation & Timeline</li>
+                        <li style="margin-bottom: 10px;">✅ Material & Finish Selection Guidance</li>
+                        <li style="margin-bottom: 10px;">✅ Quality Guarantee & After-Sales Support</li>
+                        <li style="margin-bottom: 10px;">✅ Site Measurement & Space Planning</li>
+                        <li style="margin-bottom: 10px;">✅ Flexible Payment Options Available</li>
+                    </ul>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, #3498db 0%, #2c3e50 50%, #9b59b6 100%); color: white; padding: 30px; border-radius: 20px; text-align: center;">
+                    <h4 style="font-size: 22px; font-weight: 600; margin-bottom: 15px;">📞 Call Now for Immediate Response</h4>
+                    <p style="font-size: 16px; opacity: 0.9; margin-bottom: 20px;">Get expert advice and detailed project estimates today!</p>
+                    <div style="font-size: 18px; font-weight: 600;">9871653197 • 9818647478</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="cta-section">
+            <h3>Transform Your Space Today with A.R Interiors</h3>
+            <p>Contact us now to begin your journey toward a beautifully designed home that reflects your style and enhances your lifestyle. Let our expertise bring your vision to life with premium quality and exceptional service.</p>
+        </div>
+        
+        <div class="page-number">7</div>
+    </div>
+</body>
+</html>
